@@ -6,9 +6,9 @@ Lets imagine we want to store some stats on some pickaxes such as the number of 
 of damage it has done and a history of previous owners. This tutorial will not be concerned with how to data is obtained just how to transfer it to and from NBT via this plugin.
 
 ### Creating our first serializer/deserializer
-OK so lets begin with creating an NBTSerializer and NBTDeserializer for our [PickStats](Reference-Code#PickStats) class.
+OK so lets begin with creating an NBTSerializer and NBTDeserializer for our [PickStats](Reference-Code#pickstats) class.
 
-We will call this class [PickStatsSerializer](Reference-Code#PickStatsSerializer) and to start us off we will have it implement [NBTSerializer](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTSerializer.html) and [NBTDeserializer](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTDeserializer.html). 
+We will call this class [PickStatsSerializer](Reference-Code#pickstatsserializer) and to start us off we will have it implement [NBTSerializer](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTSerializer.html) and [NBTDeserializer](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTDeserializer.html). 
 
 ```java
 public class PickStatsSerializer implements NBTSerializer<PickStats>, NBTDeserializer<PickStats> {
@@ -24,7 +24,7 @@ public class PickStatsSerializer implements NBTSerializer<PickStats>, NBTDeseria
 }
 ```
 
-In order to reconstruct an instance of [PickStats](Reference-Code#PickStats) we will need to serialize all three of our fields. To make our lives a bit easier and our code easier to maintain we will put all of our tag names in some constants.
+In order to reconstruct an instance of [PickStats](Reference-Code#pickstats) we will need to serialize all three of our fields. To make our lives a bit easier and our code easier to maintain we will put all of our tag names in some constants.
 
 ```java
     private static final String DIAMONDS_BROKEN_TAG = "diamonds";
@@ -57,7 +57,7 @@ We can do a very similar thing for the `damageDone` field but using a double tag
     serializedStats.put(DAMAGE_DONE_TAG, damageDone);
 ```
 
-For the `owners` field we can do something a bit different. This field requires serialization of a more complex type. We have an [NBTListTag](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTListTag.html) to handle the list part but the contents of the list elements is a little more complicated. So what we will do is delegate it to a different serializer [OwnershipEntrySerializer](Reference-Code#OwnershipEntrySerializer). Check out the [SerializationContext#serialize(Object) method](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/SerializationContext.html#serialize-java.lang.Object-).
+For the `owners` field we can do something a bit different. This field requires serialization of a more complex type. We have an [NBTListTag](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/NBTListTag.html) to handle the list part but the contents of the list elements is a little more complicated. So what we will do is delegate it to a different serializer [OwnershipEntrySerializer](Reference-Code#ownershipentryserializer). Check out the [SerializationContext#serialize(Object) method](http://mrblobman.github.io/NBTProxy/docs/io/github/mrblobman/nbt/SerializationContext.html#serialize-java.lang.Object-).
 ```java
     NBTListTag ownerHistory = factory.newListTag();
     for (OwnershipEntry entry : pickStats.getOwners()) {
@@ -66,7 +66,7 @@ For the `owners` field we can do something a bit different. This field requires 
     }
     serializedStats.put(OWNER_HISTORY_TAG, ownerHistory);
 ```
-Notice this line `NBTBaseTag serializedEntry = serializationContext.serialize(entry);`. It uses the serializer registered for the type of the object passed into the method. This is a really nice feature that gives us a nice separation of concerns. Our [PickStatsSerializer](Reference-Code#PickStatsSerializer) is only concerned with the serialization of things in [PickStats](Reference-Code#PickStats) and we leave serialization of [OwnershipEntry](Reference-Code#OwnershipEntry) to the [OwnershipEntrySerializer](Reference-Code#OwnershipEntrySerializer). 
+Notice this line `NBTBaseTag serializedEntry = serializationContext.serialize(entry);`. It uses the serializer registered for the type of the object passed into the method. This is a really nice feature that gives us a nice separation of concerns. Our [PickStatsSerializer](Reference-Code#pickstatsserializer) is only concerned with the serialization of things in [PickStats](Reference-Code#pickstats) and we leave serialization of [OwnershipEntry](Reference-Code#ownershipentry) to the [OwnershipEntrySerializer](Reference-Code#ownershipentryserializer). 
 
 Lastly we can return our serialized stats.
 ```java

@@ -77,7 +77,7 @@ The path elements are then just tag names separated by dots that lead to the des
 
 ------------------------------------
 ## Examples
-1. Reading the `level.dat`:
+**Ex 1.** Reading the `level.dat`:
     * From console execute `/nbt read file world/level.dat` with `read.file` enabled in the `config.yml`
 ```
 {
@@ -149,12 +149,12 @@ The path elements are then just tag names separated by dots that lead to the des
   }
 }
 ```
-2. Getting just the seed from the `level.dat`:
+**Ex 2.** Getting just the seed from the `level.dat`:
     * From console execute `/nbt read file world/level.dat Data.RandomSeed` with `read.file` enabled in the `config.yml`
 ```
 6444133902814818117L
 ```
 
-3. Setting the color of the leather helmet you are holding:
+**Ex 3.** Setting the color of the leather helmet you are holding:
     * Hold a leather helmet and execute `/nbt add item {display:{color:16711935}}` with `write.item` enabled in the `config.yml`
     * This should change the color to magenta (FF00FF in hex converted to decimal)
